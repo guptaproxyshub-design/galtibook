@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GaltiBook — Tag your mistake</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="logo">G</div><div><h1>Galti pakdi gayi! 🎯</h1><div class="small muted">Bas 10 second — tag karo aur save karo. Ye galti 1, 3, 7, 14 din par wapas aayegi.</div></div></div>
+
+  <div class="cardbox">
+    <img id="preview" class="deckimg" alt="Captured question">
+    <div class="small muted mt" id="sourceLine"></div>
+  </div>
+
+  <div class="cardbox">
+    <label class="lbl">Exam</label>
+    <select id="examSel"></select>
+
+    <label class="lbl">Subject</label>
+    <div class="chips" id="subjectChips"></div>
+
+    <label class="lbl">Chapter (yaad rakhne ke liye)</label>
+    <input type="text" id="chapterInput" placeholder="e.g. Rotational Mechanics, Thermodynamics, Cell Cycle">
+    <div class="chips" id="recentChapters"></div>
+
+    <label class="lbl">Galti kis type ki thi?</label>
+    <div class="chips" id="typeChips"></div>
+
+    <label class="lbl">Agli baar ke liye ek line ka rule (optional, par sabse kaam ki cheez)</label>
+    <input type="text" id="ruleInput" placeholder="e.g. Pehle diagram banao, phir formula lagao">
+
+    <div class="row mt">
+      <button class="btn" id="saveBtn">✅ Save — kal phir milegi</button>
+      <button class="btn secondary" id="discardBtn">Discard</button>
+    </div>
+    <p id="msg" class="small"></p>
+  </div>
+  <p class="note">GaltiBook sirf <b>submit kiye hue test ki analysis</b> ke liye hai — live/proctored exam ke beech me use mat karo.</p>
+</div>
+<script type="module" src="capture.js"></script>
+</body>
+</html>

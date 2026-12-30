@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GaltiBook — Meri Galtiyan</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="logo">G</div><div><h1>Meri GaltiBook</h1><div class="small muted">Galti likho mat — capture karo, dobara attempt karo, bhool jao repeat karna.</div></div></div>
+  <p class="tagline">100% local hai — tumhare questions is browser se bahar kahi nahi jate. Koi account nahi, koi AI solving nahi.</p>
+
+  <div id="uploadHint" class="note hidden">Kuch pages (Chrome ke apne pages, Web Store) par capture band hota hai. Wahan question ka screenshot/photo yahan <b>upload</b> karke add kar do — tagging wahi chalegi.</div>
+
+  <div class="stats">
+    <div class="stat"><b id="dueStat">0</b><span>AAJ DUE</span></div>
+    <div class="stat"><b id="totalStat">0</b><span>ACTIVE GALTIYAN</span></div>
+    <div class="stat"><b id="doneStat">0</b><span>MASTERED ✅</span></div>
+    <div class="stat"><b id="topTypeStat">–</b><span>SABSE BADI GALTI TYPE</span></div>
+    <div class="stat"><b id="weekStat">0</b><span>IS HAFTE NAYI GALTIYAN</span></div>
+    <div class="stat"><b id="accuracyStat">–</b><span>RE-ATTEMPT ACCURACY</span></div>
+    <div class="stat"><b id="nextDueStat">–</b><span>AGLI DUE DATE</span></div>
+  </div>
+  <p id="statusMsg" class="small" role="status" aria-live="polite"></p>
+
+  <div class="cardbox" id="deckBox">
+    <h2 style="margin:0 0 6px">🔁 Aaj ka Re-attempt Deck</h2>
+    <p class="small muted">Pehle khud solve karne ki koshish karo — phir Reveal dabao. Sach batao: aaya ya nahi?</p>
+    <div id="deckEmpty" class="muted">Aaj kuch due nahi hai. Naya mock do, galtiyan capture karo — wo apne din par yahan aa jayengi. 🎉</div>
+    <div id="deckCard" class="hidden">
+      <div class="row" style="justify-content:space-between"><span id="deckMeta"></span><span id="deckCount" class="pill"></span></div>
+      <img id="deckImg" class="deckimg mt" alt="Due question">
+      <div id="deckReveal" class="hidden mt">
+        <div id="deckRule" class="note"></div>
+        <div class="row mt">
+          <button class="btn good" id="gotBtn">✅ Ab aa gaya</button>
+          <button class="btn bad" id="stillBtn">❌ Phir galti hui</button>
+          <button class="btn secondary" id="skipBtn">Baad me</button>
+        </div>
+      </div>
+      <button class="btn secondary mt" id="revealBtn">👀 Apna note / rule dekho</button>
+      <p class="small muted">Keyboard: <b>R</b> reveal • <b>1</b> ab aa gaya • <b>2</b> phir galti • <b>S</b> skip</p>
+    </div>
+  </div>
+
+  <div class="cardbox">
+    <h2 style="margin:0 0 6px">📊 Meri galtiyon ka pattern (is mahine)</h2>
+    <div id="patterns" class="small muted">Abhi data nahi hai.</div>
+  </div>
+
+  <div class="cardbox">
+    <h2 style="margin:0 0 10px">➕ Galti add karo</h2>
+    <div class="row">
+      <button class="btn" id="capBtn">📸 Current page se capture karo</button>
+      <label class="btn secondary" for="fileInput" style="display:inline-block">⬆️ Photo / screenshot upload</label>
+      <input type="file" id="fileInput" accept="image/*" class="hidden">
+    </div>
+    <p class="small muted">Capture ke liye pehle mock test wali tab par jao, phir yahan se ya popup / Ctrl+Shift+G se capture karo.</p>
+  </div>
+
+  <div class="cardbox">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">📚 Saari galtiyan</h2>
+      <span class="small muted" id="libCount"></span>
+    </div>
+    <div class="row mt">
+      <input type="text" id="searchInput" placeholder="Search chapter, rule, subject…" style="flex:2;min-width:220px">
+      <select id="filterSel" style="width:auto;flex:1;min-width:150px"><option value="">Sab subjects</option></select>
+      <select id="statusSel" style="width:auto;flex:1;min-width:150px">
+        <option value="all">Sab status</option>
+        <option value="due">Aaj due</option>
+        <option value="active">Active</option>
+        <option value="mastered">Mastered</option>
+      </select>
+      <select id="sortSel" style="width:auto;flex:1;min-width:170px">
+        <option value="newest">Newest first</option>
+        <option value="dueSoonest">Due soonest</option>
+        <option value="mostWrong">Sabse zyada repeat galti</option>
+        <option value="oldest">Oldest first</option>
+      </select>
+    </div>
+    <div class="grid mt" id="library"></div>
+    <div id="libEmpty" class="muted mt">Abhi koi galti save nahi hai.</div>
+  </div>
+
+  <div class="cardbox">
+    <h2 style="margin:0 0 8px">⚙️ Settings</h2>
+    <label class="lbl">Mera exam</label>
+    <select id="examSel" style="max-width:260px"></select>
+    <div class="row mt">
+      <button class="btn secondary" id="sampleBtn">Ek sample galti add karke dekho</button>
+      <button class="btn secondary" id="exportBtn">Export full backup (JSON)</button>
+      <label class="btn secondary" for="importInput" style="display:inline-block">Import backup (JSON)</label>
+      <input type="file" id="importInput" accept="application/json,.json" class="hidden">
+      <button class="btn secondary" id="csvBtn">Export CSV (analysis ke liye)</button>
+    </div>
+    <p class="small muted mt">Sample card demo ke liye hai aur saaf taur par SAMPLE likha ayega. JSON backup me photos bhi hoti hain — file apne paas hi rakho. Import purani GaltiBook backup ko wapas laata hai; same ID wali galti dobara add nahi hoti. CSV me photo nahi hoti, sirf tags/pattern data hota hai.</p>
+  </div>
+
+  <p class="note">GaltiBook sirf <b>submit kiye hue test ki analysis</b> ke liye hai. Live ya proctored exam ke beech me iska use mat karo.</p>
+</div>
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>
